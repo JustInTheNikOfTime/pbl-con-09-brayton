@@ -2,5 +2,14 @@
 base = "dark"
 primaryColor = "#BFBFBF"
 backgroundColor = "#262626"
-secondaryBackgroundColor = "#3A3A3A"
+secondaryBackgroundColor = "#303030"
 textColor = "#FFFFFF"
+borderColor = "#4A4A4A"
+baseRadius = "small"
+font = "'IBM Plex Sans Condensed':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap, sans-serif"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap, monospace"
+
+[theme.sidebar]
+backgroundColor = "#333333"
+secondaryBackgroundColor = "#262626"
+showWidgetBorder = true
