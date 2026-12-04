@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 from PIL import Image
+import qrcode
 from pptx import Presentation
 from pptx.util import Mm, Pt
 from pptx.dml.color import RGBColor
@@ -123,12 +124,15 @@ moon = [o[e]["total"] / o[DS]["total"] - 1 for e in (LV, LH)]
 logo = Path(__file__).with_name("upes_logo.png")
 lw, lh = Image.open(logo).size
 s.shapes.add_picture(str(logo), U(5), U(15.5 - 26 * lh / lw / 2), U(26), U(26 * lh / lw))
-rect(180, 4, 24, 24, dashed=True)
-text(180, 4, 24, 24, [([("QR code:\ncode & report\n(insert)", {"size": 7, "color": MID, "font": "Arial"})], {"align": PP_ALIGN.CENTER})], anchor=MSO_ANCHOR.MIDDLE)
+APP_URL = "https://justinthenikoftime-pbl-con-09-brayton-app-klewev.streamlit.app"
+qr_png = Path(__file__).with_name("qr_app.png")
+qrcode.make(APP_URL, border=1, box_size=20).save(qr_png)
+s.shapes.add_picture(str(qr_png), U(181.5), U(2.5), U(21), U(21))
+text(178, 23.6, 28, 4, [([("Run the model live", {"size": 6, "color": MID, "font": "Arial"})], {"align": PP_ALIGN.CENTER})])
 text(33, 1.5, 144, 17, [([("Minimum-Mass Design of a 10 kWe Helium-Xenon Closed Brayton Cycle for Deep-Space and Lunar-Surface Nuclear Power",
                          {"size": 13.5, "bold": True, "color": NAVY, "font": "Arial"})], {"align": PP_ALIGN.CENTER})], anchor=MSO_ANCHOR.MIDDLE)
 text(33, 19.5, 144, 5.5, [([("Sputnik Esamsetti, Rashmit Ghosh", {"size": 10.5, "bold": True})], {"align": PP_ALIGN.CENTER})])
-text(33, 25, 144, 6, [([("UPES, Dehradun, India  ·  [Course name / code]  ·  PBL-CON-09 Concept Design  ·  December 2026",
+text(33, 25, 144, 6, [([("UPES, Dehradun, India  ·  Aerospace Engineering  ·  PBL-CON-09 Concept Design  ·  December 2026",
                          {"size": 7.5, "italic": True, "color": MID})], {"align": PP_ALIGN.CENTER})])
 rect(0, 31, 210, 0.9, NAVY)
 
@@ -224,18 +228,20 @@ y = table(X3, y, CW, "TABLE V\nSized Components at the Optimum",
 y = heading(X3, y, CW, "V. Discussion")
 y = body(X3, y, CW, 55, [
     f"At 10 kWe the reactor and shield weigh about {rs_share/rad_share:.0f} times as much as the radiator, so the efficiency gained from a colder "
-    f"compressor inlet saves more mass than the larger radiator adds. At 100 kWe the radiator is heavier, and JIMO chose T1/T4 near 0.36 [4].",
+    f"compressor inlet saves more mass than the larger radiator adds. At 100 kWe the radiator is heavier, and JIMO chose T1/T4 near 0.36 [4]. In deep space the minimum sits on the 300 K radiator freeze limit; "
+    f"T1 = 340 K buys 10 K of margin for {d['curves'][DS][1][1] - o[DS]['total']:.0f} kg.",
     f"On the lunar surface the system is {moon[0]:.0%} to {moon[1]:.0%} heavier, because the warm surface pushes the optimum to a hotter T1. "
     f"Vertical panels radiating from both faces need {o[LV]['A']:.0f} m², against {o[LH]['A']:.0f} m² for horizontal panels.",
     f"The wheel sizes are close to NASA's 12 kWe unit (85 and 90 mm) [5]. Varying the loss fraction and the radiator areal mass moves the total by "
     f"{min(rng):+.0%} to {max(rng):+.0%}. Efficiency is optimistic, since component efficiencies are held fixed, and the recuperator mass is probably low.",
 ], size=7.6)
 
+bands = [o[e]["flat"][1] - o[e]["flat"][0] for e in (DS, LV, LH)]
 y = heading(X3, y, CW, "VI. Conclusions")
-y = body(X3, y, CW, 27, [
+y = body(X3, y, CW, 31, [
     "He-Xe at 40 g/mol allows single-stage radial turbomachinery at 75 krpm.",
     f"Minimum mass is {f0(o[DS]['total'])} kg ({f0(o[DS]['spec'])} kg/kWe) in deep space and {f0(o[LV]['total'])} kg on the Moon with vertical radiators.",
-    "Mass stays within 2 % of the minimum over a 20 to 40 K band of T1.",
+    f"Mass stays within 2 % of the minimum over a {min(bands):.0f} to {max(bands):.0f} K band of T1.",
     "Next steps: compressor and turbine maps, a turbine stress check and a lunar-night case.",
 ], size=7.6, bullets=True)
 
