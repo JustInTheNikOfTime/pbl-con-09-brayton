@@ -30,17 +30,19 @@ B_RX, B_SH = np.log(235 / 136) / np.log(10), np.log(547 / 148) / np.log(10)  # K
 AREAL = 5.5        # kg/m2 radiator system (planform)
 PMAD_SPEC = 12.0   # kg/kWe
 MARGIN = 0.20
-T_RAD_MIN = 300.0  # K, coldest radiator panel: Ti-water heat pipes freeze at 273 K, NaK-78 at 261 K
+T_RAD_MIN = 300.0  # K, design minimum for the coldest radiator panel, set above the freezing points
+                   # of Ti-water heat pipes (273 K) and NaK-78 (261 K)
 
 
-def system_mass(inp, env, areal=AREAL):
+def system_mass(inp, env, areal=AREAL, t_min=T_RAD_MIN):
     """Converge cycle + heat exchangers, size radiator for env, return mass breakdown [kg]."""
     inp = replace(inp, p1=p1_for_Ns(inp, N_DES, NS_C))  # keep compressor at its best specific speed
     inp, r, rec, gc, _ = converge(inp)
     sides, Ts, _ = ENV[env]
     Th, Tc = r["T"][6] - PINCH - DT_HP, r["T"][1] - PINCH - DT_HP
-    if Tc < T_RAD_MIN:
-        raise ValueError("Radiator cold end below heat-pipe freeze margin.")
+    if Tc < t_min:
+        raise ValueError(f"Radiator cold end {Tc:.0f} K is below the {t_min:.0f} K design minimum "
+                         "(heat pipes freeze at 273 K, NaK-78 at 261 K).")
     A = radiator_area(r["Q_rej"], Th, Tc, sides, Ts)
     Qt = r["Q_in"]
     m = {

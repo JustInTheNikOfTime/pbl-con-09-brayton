@@ -18,7 +18,7 @@ BG, PANEL, LINE, MUTED, FG = "#262626", "#303030", "#4A4A4A", "#BFBFBF", "#FFFFF
 REPORT = {"Deep space": (330.0, 1.8, 1215), "Lunar eq. vertical": (380.0, 1.7, 1349),
           "Lunar eq. horizontal": (360.0, 1.8, 1400)}  # report optimum: T1 [K], PR, total [kg]
 DEFAULTS = dict(env="Deep space", P_e=10.0, M=40.0, T1=330.0, PR=1.8, T4=1150.0, eta_c=0.78, eta_t=0.88,
-                eps=0.95, loss="FSP 2025 (baseline)", areal=5.5)
+                eps=0.95, loss="FSP 2025 (baseline)", areal=5.5, enforce=True)
 
 st.html(f"""<style>
 section[data-testid="stSidebar"] {{ min-width: 330px; border-right: 1px solid {LINE}; }}
@@ -60,20 +60,20 @@ def cal():
 
 
 @st.cache_data(show_spinner=False)
-def curve(env, key, areal, var, values):
+def curve(env, key, areal, t_min, var, values):
     """Total mass as one input varies, others fixed. Infeasible points dropped."""
     base, out = Inputs(*key), []
     for v in values:
         try:
-            out.append((v, system_mass(replace(base, **{var: v}), env, areal=areal)["total"]))
+            out.append((v, system_mass(replace(base, **{var: v}), env, areal=areal, t_min=t_min)["total"]))
         except ValueError:
             pass
     return pd.DataFrame(out, columns=[var, "mass"])
 
 
 @st.cache_data(show_spinner="Searching about 500 designs for the lightest one…")
-def optimum(env, key, areal):
-    best = sweep(Inputs(*key), env, np.arange(260, 561, 10.0), np.arange(1.5, 3.01, 0.1), areal=areal)
+def optimum(env, key, areal, t_min):
+    best = sweep(Inputs(*key), env, np.arange(260, 561, 10.0), np.arange(1.5, 3.01, 0.1), areal=areal, t_min=t_min)
     return [(T1, s["total"], round(s["inp"].PR, 2)) for T1, s in best]
 
 
@@ -138,6 +138,10 @@ with st.sidebar:
     loss = st.selectbox("Bearing and windage loss", list(LOSS), key="loss")
     st.caption(f"{LOSS[loss]:.3f} of turbine power, calibrated to published data")
     areal = st.slider("Radiator areal mass [kg/m²]", 3.0, 9.0, step=0.1, key="areal")
+    enforce = st.checkbox(f"Enforce {T_RAD_MIN:.0f} K radiator minimum", key="enforce")
+    st.caption(f"Design minimum for the radiator cold end, set above the freezing points of the heat pipes "
+               f"(Ti-water 273 K) and the NaK-78 loop (261 K). Untick it to see the unconstrained trend.")
+    t_min = T_RAD_MIN if enforce else 0.0
 
 # ---------------------------------------------------------------- solve
 inp = Inputs(P_e=P_e * 1e3, M=M, T1=T1, PR=PR, T4=T4, eta_c=eta_c, eta_t=eta_t, eps=eps, f_par=LOSS[loss])
@@ -146,7 +150,7 @@ st.html(f"""<div class="head"><h1>He-Xe closed Brayton, {P_e:g} kWe</h1>
 <span class="ctx">{env}, {T_sink:.0f} K sink, {sides}-sided radiator</span></div>""")
 
 try:
-    s = system_mass(inp, env, areal=areal)
+    s = system_mass(inp, env, areal=areal, t_min=t_min)
 except ValueError as e:
     status.html(f'<div class="state"><b>Infeasible</b><br>{e}</div>')
     st.markdown(f"**This design can't run.** {e} Lower the pressure ratio, raise T1, or load a report design "
@@ -159,7 +163,7 @@ T, p, g = r["T"], r["p"], r["gas"]
 T_rad_hot, T_rad_cold = T[6] - PINCH - DT_HP, T[1] - PINCH - DT_HP
 ref = REPORT[env][2]
 status.html(f"""<div class="state"><b>Feasible</b><br>
-Radiator cold end <span class="num">{T_rad_cold:.0f} K</span>, {T_rad_cold - T_RAD_MIN:.0f} K above the freeze limit<br>
+Radiator cold end <span class="num">{T_rad_cold:.0f} K</span>, {(f"{T_rad_cold - T_RAD_MIN:+.0f} K from the {T_RAD_MIN:.0f} K design minimum" if enforce else f"{T_RAD_MIN:.0f} K minimum not enforced")}<br>
 <span class="num">{s['total'] - ref:+.0f} kg</span> against the report optimum for {env.lower()}</div>""")
 
 # ---------------------------------------------------------------- station loop + readouts
@@ -231,7 +235,8 @@ with t_cyc:
 
 with t_mass:
     a, b = st.columns([3, 2], gap="large")
-    m = pd.DataFrame({"item": list(s["mass"]), "kg": list(s["mass"].values())})
+    m = pd.DataFrame({"item": [k.replace("Margin (20%)", "Margin (20% of subtotal)") for k in s["mass"]],
+                      "kg": list(s["mass"].values())})
     m["share"] = m["kg"] / s["total"]
     with a:
         bars = alt.Chart(m).mark_bar(color=MUTED, height=18).encode(
@@ -282,7 +287,7 @@ with t_trade:
     for col, var, vals, title in [(a, "T1", tuple(np.arange(260, 561, 10.0)), "Compressor inlet T1 [K]"),
                                   (b, "PR", tuple(np.round(np.arange(1.3, 3.01, 0.1), 2)), "Compressor pressure ratio")]:
         with col:
-            d = curve(env, key, areal, var, vals)
+            d = curve(env, key, areal, t_min, var, vals)
             if d.empty:
                 st.markdown("No feasible design along this line.")
                 continue
@@ -297,11 +302,11 @@ with t_trade:
     st.markdown("**Lightest design for these inputs**")
     st.caption("Searches T1 from 260 to 560 K and PR from 1.5 to 3.0, the same grid as the report.")
     if st.button("Find the lightest design"):
-        rows = optimum(env, key, areal)
-        st.session_state["opt"] = dict(key=(env, key, areal), rows=rows,
+        rows = optimum(env, key, areal, t_min)
+        st.session_state["opt"] = dict(key=(env, key, areal, t_min), rows=rows,
                                        best=min(rows, key=lambda x: x[1]) if rows else None)
     o = st.session_state.get("opt")
-    if o and o["key"] == (env, key, areal):
+    if o and o["key"] == (env, key, areal, t_min):
         if not o["best"]:
             st.markdown("No feasible design in the search range. Try a higher T4 or a lower loss assumption.")
         else:
@@ -309,5 +314,11 @@ with t_trade:
             st.markdown(f"Lightest: T1 = **{T1o:.0f} K**, PR = **{PRo:.1f}**, **{mo:.0f} kg** "
                         f"({mo - s['total']:+.0f} kg against the current design).")
             st.button("Use this design", on_click=apply_opt)
+            with st.expander("Best pressure ratio at each T1"):
+                st.dataframe(pd.DataFrame([(t, p, kg, kg - mo, kg / mo - 1) for t, kg, p in o["rows"]],
+                                          columns=["T1 [K]", "PR", "Mass [kg]", "Δ vs lightest [kg]", "Δ [%]"])
+                             .style.format({"T1 [K]": "{:.0f}", "PR": "{:.1f}", "Mass [kg]": "{:.0f}",
+                                            "Δ vs lightest [kg]": "{:+.0f}", "Δ [%]": "{:+.1%}"}),
+                             hide_index=True, width="stretch")
 
 st.caption("Model: cbc_cycle.py, cbc_sizing.py and cbc_mass.py, the same code behind the PBL-CON-09 report.")
