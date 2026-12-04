@@ -1,0 +1,80 @@
+
+Cycle sheet - Deep space minimum-mass design (10 kWe He-Xe CBC)
+ St Location                               T[K]   p[MPa]  h[kJ/kg]  s[J/kgK]
+  1 Compressor inlet                      330.0   0.3663     16.55   -214.39
+  2 Compressor exit                       442.1   0.6594     74.82   -184.55
+  3 Reactor inlet (recup. cold exit)      922.7   0.6574    324.54    198.36
+  4 Turbine inlet                        1150.0   0.6475    442.67    315.94
+  5 Turbine exit                          948.0   0.3711    337.68    331.27
+  6 Radiator inlet (recup. hot exit)      467.4   0.3674     87.97    -34.08
+  He-Xe molar mass                           40 g/mol
+  Xe mole fraction                       0.2828 -
+  cp                                      519.7 J/kg-K
+  Mass flow                              0.2787 kg/s
+  Turbine pressure ratio                  1.745 -
+  Compressor power                        16.24 kW
+  Turbine power                           29.26 kW
+  Bearing + windage loss                  2.147 kW
+  Net shaft power                         10.87 kW
+  Electrical output                          10 kWe
+  Reactor heat input                      32.92 kWt
+  Recuperator duty                        69.59 kWt
+  Heat rejected (radiator)                22.05 kWt
+  Cycle efficiency (shaft)               0.3302 -
+  Electrical efficiency                  0.3038 -
+  Carnot efficiency                       0.713 -
+  Back-work ratio                        0.5551 -
+
+Cycle sheet - Lunar eq. vertical minimum-mass design (10 kWe He-Xe CBC)
+ St Location                               T[K]   p[MPa]  h[kJ/kg]  s[J/kgK]
+  1 Compressor inlet                      380.0   0.5760     42.53   -235.18
+  2 Compressor exit                       495.2   0.9793    102.40   -207.88
+  3 Reactor inlet (recup. cold exit)      942.8   0.9760    335.02    127.45
+  4 Turbine inlet                        1150.0   0.9614    442.67    233.80
+  5 Turbine exit                          966.4   0.5828    347.26    247.44
+  6 Radiator inlet (recup. hot exit)      518.8   0.5770    114.64    -73.77
+  He-Xe molar mass                           40 g/mol
+  Xe mole fraction                       0.2828 -
+  cp                                      519.7 J/kg-K
+  Mass flow                              0.3809 kg/s
+  Turbine pressure ratio                  1.649 -
+  Compressor power                         22.8 kW
+  Turbine power                           36.34 kW
+  Bearing + windage loss                  2.667 kW
+  Net shaft power                         10.87 kW
+  Electrical output                          10 kWe
+  Reactor heat input                         41 kWt
+  Recuperator duty                         88.6 kWt
+  Heat rejected (radiator)                30.13 kWt
+  Cycle efficiency (shaft)               0.2651 -
+  Electrical efficiency                  0.2439 -
+  Carnot efficiency                      0.6696 -
+  Back-work ratio                        0.6275 -
+
+Cycle sheet - Lunar eq. horizontal minimum-mass design (10 kWe He-Xe CBC)
+ St Location                               T[K]   p[MPa]  h[kJ/kg]  s[J/kgK]
+  1 Compressor inlet                      360.0   0.4112     32.14   -193.23
+  2 Compressor exit                       482.3   0.7402     95.71   -163.39
+  3 Reactor inlet (recup. cold exit)      924.7   0.7380    325.61    175.47
+  4 Turbine inlet                        1150.0   0.7270    442.67    291.89
+  5 Turbine exit                          948.0   0.4167    337.71    307.21
+  6 Radiator inlet (recup. hot exit)      505.6   0.4125    107.81    -17.35
+  He-Xe molar mass                           40 g/mol
+  Xe mole fraction                       0.2828 -
+  cp                                      519.7 J/kg-K
+  Mass flow                              0.3227 kg/s
+  Turbine pressure ratio                  1.745 -
+  Compressor power                        20.52 kW
+  Turbine power                           33.87 kW
+  Bearing + windage loss                  2.486 kW
+  Net shaft power                         10.87 kW
+  Electrical output                          10 kWe
+  Reactor heat input                      37.78 kWt
+  Recuperator duty                        74.19 kWt
+  Heat rejected (radiator)                26.91 kWt
+  Cycle efficiency (shaft)               0.2877 -
+  Electrical efficiency                  0.2647 -
+  Carnot efficiency                       0.687 -
+  Back-work ratio                        0.6057 -
+wrote output/results.json
+wrote output/schematic.png

@@ -1,0 +1,27 @@
+Deep space             optimum T1 330 K, PR 1.8: total 1215 kg (122 kg/kWe), radiator 17.5 m2, eta_e 30.4%, T1/T4 0.287
+                       within 2% of minimum for T1 = 330-350 K
+Lunar eq. vertical     optimum T1 380 K, PR 1.7: total 1349 kg (135 kg/kWe), radiator 22.7 m2, eta_e 24.4%, T1/T4 0.330
+                       within 2% of minimum for T1 = 370-400 K
+Lunar eq. horizontal   optimum T1 360 K, PR 1.8: total 1400 kg (140 kg/kWe), radiator 36.6 m2, eta_e 26.5%, T1/T4 0.313
+                       within 2% of minimum for T1 = 340-390 K
+
+Sensitivity (deep space / lunar vertical optimum total mass, kg)
+  baseline                                1215 kg @ T1 330 K  |   1349 kg @ T1 380 K
+  loss optimistic f=0.04                  1166 kg @ T1 330 K  |   1281 kg @ T1 380 K
+  loss pessimistic (BPCU)                 1336 kg @ T1 330 K  |   1512 kg @ T1 380 K
+  radiator 3.0 kg/m2 (advanced)           1163 kg @ T1 330 K  |   1273 kg @ T1 370 K
+  radiator 8.8 kg/m2 (SP-100 heritage)    1285 kg @ T1 330 K  |   1436 kg @ T1 390 K
+
+Published specific masses for comparison: SP-100 Brayton 150 kg/kWe @ 14 kWe; Mason 2019 Brayton on 43 kWt ~213-235 kg/kWe @ ~6.5 kWe; FSP 2008 Stirling ~103 (125 w/ margin) @ 40 kWe; FSP 2025 Brayton ~156 (188 w/ margin) @ ~40 kWe
+
+Mass breakdown at optimum [kg]
+  Component                                 Deep space    Lunar eq. vertical  Lunar eq. horizontal
+  Reactor                                          221                   232                   228
+  Shield                                           470                   532                   508
+  Turbo-alternator-compressor                       75                    75                    75
+  Recuperator                                       24                    32                    28
+  Gas cooler                                         7                     8                     8
+  Radiator system                                   96                   125                   201
+  PMAD                                             120                   120                   120
+  Margin (20%)                                     203                   225                   233
+  TOTAL                                           1215                  1349                  1400

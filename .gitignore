@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+build_docs/node_modules/
+# report and posters stay local until final (they contain placeholders)
+deliverables/

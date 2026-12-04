@@ -1,0 +1,27 @@
+Cycle sheet - 10 kWe He-Xe CBC baseline design point
+
+Station,Location,T [K],p [MPa],h [kJ/kg],s [J/kg-K]
+1,Compressor inlet,400.0,0.5000,52.93,-179.09
+2,Compressor exit,563.9,1.0000,138.07,-144.76
+3,Reactor inlet (recup. cold exit),902.7,0.9900,314.16,101.88
+4,Turbine inlet,1150.0,0.9751,442.67,230.84
+5,Turbine exit,920.5,0.5127,323.43,248.81
+6,Radiator inlet (recup. hot exit),581.7,0.5076,147.34,12.36
+
+He-Xe molar mass,40,g/mol
+Xe mole fraction,0.2828,-
+cp,519.7,J/kg-K
+Mass flow,0.429,kg/s
+Turbine pressure ratio,1.902,-
+Compressor power,36.53,kW
+Turbine power,51.15,kW
+Bearing + windage loss,3.755,kW
+Net shaft power,10.87,kW
+Electrical output,10,kWe
+Reactor heat input,55.13,kWt
+Recuperator duty,75.54,kWt
+Heat rejected (radiator),44.26,kWt
+Cycle efficiency (shaft),0.1972,-
+Electrical efficiency,0.1814,-
+Carnot efficiency,0.6522,-
+Back-work ratio,0.7141,-

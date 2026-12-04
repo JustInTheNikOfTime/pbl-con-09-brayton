@@ -1,0 +1,27 @@
+Cycle sheet - Lunar eq. vertical minimum-mass design (10 kWe He-Xe CBC)
+
+Station,Location,T [K],p [MPa],h [kJ/kg],s [J/kg-K]
+1,Compressor inlet,380.0,0.5760,42.53,-235.18
+2,Compressor exit,495.2,0.9793,102.40,-207.88
+3,Reactor inlet (recup. cold exit),942.8,0.9760,335.02,127.45
+4,Turbine inlet,1150.0,0.9614,442.67,233.80
+5,Turbine exit,966.4,0.5828,347.26,247.44
+6,Radiator inlet (recup. hot exit),518.8,0.5770,114.64,-73.77
+
+He-Xe molar mass,40,g/mol
+Xe mole fraction,0.2828,-
+cp,519.7,J/kg-K
+Mass flow,0.3809,kg/s
+Turbine pressure ratio,1.649,-
+Compressor power,22.8,kW
+Turbine power,36.34,kW
+Bearing + windage loss,2.667,kW
+Net shaft power,10.87,kW
+Electrical output,10,kWe
+Reactor heat input,41,kWt
+Recuperator duty,88.6,kWt
+Heat rejected (radiator),30.13,kWt
+Cycle efficiency (shaft),0.2651,-
+Electrical efficiency,0.2439,-
+Carnot efficiency,0.6696,-
+Back-work ratio,0.6275,-

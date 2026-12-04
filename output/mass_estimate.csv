@@ -1,0 +1,16 @@
+Component,Deep space [kg],Lunar eq. vertical [kg],Lunar eq. horizontal [kg],Source
+Reactor,221,232,228,Kilopower power law (Mason 2019)
+Shield,470,532,508,Kilopower power law (Mason 2019)
+Turbo-alternator-compressor,75,75,75,"12 kWe PCU minus HXs, ^0.7 (Mason 2023)"
+Recuperator,24,32,28,Stage 2 physics sizing
+Gas cooler,7,8,8,Stage 2 physics sizing
+Radiator system,96,125,201,area x 5.5 kg/m2 (Siamidis 2005; El-Genk 2025)
+PMAD,120,120,120,12 kg/kWe (NASA 2006 lunar study)
+Margin (20%),203,225,233,FSP 2008 practice
+TOTAL,1215,1349,1400,
+Specific mass [kg/kWe],122,135,140,
+Optimum T1 [K],330,380,360,
+Optimum PR,1.8,1.7,1.8,
+Radiator planform [m2],17.5,22.7,36.6,
+Electrical efficiency,0.304,0.244,0.265,
+Reactor thermal power [kWt],32.9,41.0,37.8,

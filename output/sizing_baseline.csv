@@ -1,0 +1,21 @@
+Quantity,Value,Unit
+Shaft speed,75,krpm
+Compressor inlet pressure,0.36,MPa
+Mass flow,0.3925,kg/s
+Compressor Ns,0.5716,-
+Compressor tip diameter,88.81,mm
+Compressor tip speed,348.8,m/s
+Turbine Ns,0.4945,-
+Turbine tip diameter,93.78,mm
+Turbine tip speed,368.3,m/s
+Recuperator area per side,16.16,m2
+Recuperator flow length,374.1,mm
+Recuperator LP dp/p,1,%
+Recuperator HP dp/p,0.2483,%
+Recuperator mass,32.74,kg
+Gas cooler area,5.16,m2
+Gas cooler mass,10.45,kg
+Heat rejected,40.52,kWt
+Radiator planform - Deep space,12.44,m2
+Radiator planform - Lunar eq. vertical,17.89,m2
+Radiator planform - Lunar eq. horizontal,28.44,m2

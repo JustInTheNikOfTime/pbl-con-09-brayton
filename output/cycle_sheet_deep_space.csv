@@ -1,0 +1,27 @@
+Cycle sheet - Deep space minimum-mass design (10 kWe He-Xe CBC)
+
+Station,Location,T [K],p [MPa],h [kJ/kg],s [J/kg-K]
+1,Compressor inlet,330.0,0.3663,16.55,-214.39
+2,Compressor exit,442.1,0.6594,74.82,-184.55
+3,Reactor inlet (recup. cold exit),922.7,0.6574,324.54,198.36
+4,Turbine inlet,1150.0,0.6475,442.67,315.94
+5,Turbine exit,948.0,0.3711,337.68,331.27
+6,Radiator inlet (recup. hot exit),467.4,0.3674,87.97,-34.08
+
+He-Xe molar mass,40,g/mol
+Xe mole fraction,0.2828,-
+cp,519.7,J/kg-K
+Mass flow,0.2787,kg/s
+Turbine pressure ratio,1.745,-
+Compressor power,16.24,kW
+Turbine power,29.26,kW
+Bearing + windage loss,2.147,kW
+Net shaft power,10.87,kW
+Electrical output,10,kWe
+Reactor heat input,32.92,kWt
+Recuperator duty,69.59,kWt
+Heat rejected (radiator),22.05,kWt
+Cycle efficiency (shaft),0.3302,-
+Electrical efficiency,0.3038,-
+Carnot efficiency,0.713,-
+Back-work ratio,0.5551,-
