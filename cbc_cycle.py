@@ -146,19 +146,21 @@ def cycle_sheet(r, title, path):
         print(f"  {k:34} {v:10.4g} {u}")
 
 
-def plot_Ts(r, path):
+def plot_Ts(r, path, colors=("#e67e22", "#c0392b", "#2980b9", "#2c3e50")):
+    """colors = (recuperator, reactor, radiator, points/compression lines)."""
+    c_rec, c_rx, c_rad, c_pt = colors
     g, T, p = r["gas"], r["T"], r["p"]
     fig, ax = plt.subplots(figsize=(6.5, 4.8), dpi=300)
     # heat-exchange legs follow (near-)isobars; pressure drop interpolated linearly in T
-    legs = {(2, 3): ("Recuperator (2→3 cold, 5→6 hot)", "#e67e22"), (3, 4): ("Reactor heat input", "#c0392b"),
-            (5, 6): ("Recuperator (hot side)", "#e67e22"), (6, 1): ("Radiator heat rejection", "#2980b9")}
+    legs = {(2, 3): ("Recuperator (2→3 cold, 5→6 hot)", c_rec), (3, 4): ("Reactor heat input", c_rx),
+            (5, 6): ("Recuperator (hot side)", c_rec), (6, 1): ("Radiator heat rejection", c_rad)}
     for (a, b), (lab, col) in legs.items():
         Tl = np.linspace(T[a], T[b], 60); pl = np.linspace(p[a], p[b], 60)
         ax.plot(g.s(Tl, pl), Tl, color=col, lw=2, label=lab if a != 5 else None)
     for a, b in [(1, 2), (4, 5)]:  # real compression / expansion shown as straight lines
-        ax.plot([g.s(T[a], p[a]), g.s(T[b], p[b])], [T[a], T[b]], "--", color="#2c3e50", lw=1.4)
+        ax.plot([g.s(T[a], p[a]), g.s(T[b], p[b])], [T[a], T[b]], "--", color=c_pt, lw=1.4)
     for n in range(1, 7):
-        ax.plot(g.s(T[n], p[n]), T[n], "o", color="#2c3e50", ms=5)
+        ax.plot(g.s(T[n], p[n]), T[n], "o", color=c_pt, ms=5)
         ax.annotate(str(n), (g.s(T[n], p[n]), T[n]), textcoords="offset points", xytext=(6, 4))
     ax.set_xlabel("Specific entropy s [J/(kg·K)]"); ax.set_ylabel("Temperature T [K]")
     ax.set_title(f"Recuperated CBC, He-Xe {g.M:.0f} g/mol, {r['P_e']/1e3:.0f} kWe")
