@@ -152,7 +152,7 @@ y = text(HX - 3, y + 2, f"{f0(ods['total'])} kg", 150, "bold", NAVY, lh=1.0) - 6
 y = text(HX, y, f"{f0(ods['spec'])} kg/kWe in deep space", 34, "semilight", INK, w=HW)
 ax.add_patch(Rectangle((HX, y + 5.3), 5, 8, color=NAVY, lw=0))
 y = text(HX + 9, y + 3, "Radiator freeze constraint active", 22, "semi", NAVY, w=HW) + 10
-rows = [("Compressor inlet T1", f"{f0(ods['T1'])} K"), ("Pressure ratio", f"{ods['PR']:.1f}"),
+rows = [("Compressor inlet T₁", f"{f0(ods['T1'])} K"), ("Pressure ratio", f"{ods['PR']:.1f}"),
         ("Electrical efficiency", pct(pf["eta_e"])), ("Reactor thermal power", f"{pf['Q_in'] / 1e3:.1f} kWt"),
         ("Radiator area", f"{ods['A']:.1f} m²")]
 for lab, v in rows:
@@ -165,7 +165,7 @@ HERO_END = y0 + 232
 
 GX = HX + HW + 70; GW = W - M - GX; GY = y0 + 40
 text(GX - 48, y0, "Total system mass versus compressor inlet temperature", 32, "semi", NAVY)
-text(GX - 48, y0 + 15, "Best pressure ratio at each T1; 10 kWe; 20 % system margin included", 22, "reg", GREY)
+text(GX - 48, y0 + 15, "Best pressure ratio at each T₁; 10 kWe; 20 % system margin included", 22, "reg", GREY)
 GY = y0 + 34; GH = HERO_END - GY - 24
 g = sub(GX, GY, GW, GH)
 xlo, xhi, ylo, yhi = 310, 480, 1150, 1690
@@ -196,7 +196,7 @@ for i, (e, nm) in enumerate(((DS, "Deep space"), (LV, "Moon, vertical radiator")
     c, ls, lw = styles[e]; yy_ = 1290 - i * 34
     g.plot([414, 426], [yy_, yy_], color=c, ls=ls, lw=lw, solid_capstyle="butt")
     g.text(429, yy_, nm, color=c, va="center", fontproperties=F["semi"], fontsize=21)
-g.set_xlabel("Compressor inlet temperature T1 [K]", fontproperties=F["reg"], fontsize=24, color=INK, labelpad=10)
+g.set_xlabel("Compressor inlet temperature T₁ [K]", fontproperties=F["reg"], fontsize=24, color=INK, labelpad=10)
 g.set_ylabel("Total system mass [kg]", fontproperties=F["reg"], fontsize=24, color=INK, labelpad=12)
 g.set_xticks(range(320, 481, 20)); g.set_yticks(range(1200, 1701, 100))
 g.grid(axis="y", color=RULE, lw=0.7); g.set_axisbelow(True)
@@ -208,7 +208,7 @@ g.text(336, yhi - 10, "Constraint-limited, but weakly mass-sensitive", va="top",
 g.text(336, yhi - 42, "\n".join(ins), va="top", fontproperties=F["reg"], fontsize=22, color=INK, linespacing=1.3,
        zorder=6, bbox=dict(fc="white", ec="none", pad=2))
 text(GX - 48, GY + GH + 26, f"Removing the constraint lowers the modelled minimum by only "
-                            f"{(1 - sr['total'] / ods['total']) * 100:.1f} %, to {f0(sr['total'])} kg at T1 = {f0(T1r)} K "
+                            f"{(1 - sr['total'] / ods['total']) * 100:.1f} %, to {f0(sr['total'])} kg at T₁ = {f0(T1r)} K "
                             "(not plotted: outside the feasible design space).", 20, "it", GREY, w=GW + 48)
 Y1 = GY + GH + 50
 
@@ -372,7 +372,7 @@ for i, (e, name, sink, ls) in enumerate(envs):
     text(x + 30, y - 3, name, 23, "semi", c)
     yy = text(x - 1, y + 9, f"{f0(o[e]['total'])} kg", 52, "bold", NAVY, lh=1.0) + 1
     yy = text(x, yy, pen(e), 21, "semi", c) + 3
-    for lab, v in (("Specific mass", f"{f0(o[e]['spec'])} kg/kWe"), ("Compressor inlet T1", f"{f0(o[e]['T1'])} K"),
+    for lab, v in (("Specific mass", f"{f0(o[e]['spec'])} kg/kWe"), ("Compressor inlet T₁", f"{f0(o[e]['T1'])} K"),
                    ("Radiator area", f"{o[e]['A']:.1f} m²")):
         rule(x, x + ecw, yy)
         text(x, yy + 3, lab, 20, "reg", INK); text(x + ecw, yy + 2.5, v, 22, "semi", NAVY, ha="right")
@@ -389,14 +389,14 @@ steps = [("Cycle solution", "Recuperated Brayton energy balance."),
          ("Component sizing", "Turbomachinery and exchangers; Δp fed back."),
          ("Radiator integration", "Area integrated along the gas temperature drop."),
          ("System mass", "Reactor, shield, TAC, HX, radiator, PMAD [7]; +20 %."),
-         ("Optimisation", "Sweep T1 and PR; keep feasible; take the lightest.")]
+         ("Optimisation", "Sweep T₁ and PR; keep feasible; take the lightest.")]
 for i, (t_, s_) in enumerate(steps, 1):
     text(X[0], y, f"0{i}", 23, "bold", C_DS)
     yy = text(X[0] + 21, y, t_, 23, "semi", NAVY)
     y = text(X[0] + 21, yy + 0.5, s_, 20, "reg", INK, w=CW3 - 21, lh=1.2) + 1
 y += 3
 assum = [("ηc", "0.78"), ("ηt", "0.88"), ("Recuperator ε", "0.95"), ("Turbine inlet", "1150 K"),
-         ("Loss fraction", f"{d['calibration']['fsp']:.3f}"), ("T1 range", "260–560 K"), ("PR range", "1.5–3.0")]
+         ("Loss fraction", f"{d['calibration']['fsp']:.3f}"), ("T₁ range", "260–560 K"), ("PR range", "1.5–3.0")]
 ax.add_patch(Rectangle((X[0], y), CW3, 3 * 10 + 7, fc=TINT, lw=0))
 for i, (k, v) in enumerate(assum):
     runs(X[0] + 5 + (i % 3) * (CW3 / 3), y + 4 + (i // 3) * 10, [(k + " ", "reg", GREY), (v, "semi", NAVY)], 19)
